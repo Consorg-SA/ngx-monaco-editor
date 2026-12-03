@@ -1,6 +1,7 @@
-# [FORK] Monaco Editor Component for Angular 11 ~~2 and above~~.
+# [FORK] Monaco Editor Component for Angular 11+ ~~2 and above~~.
 
  - Angular 11: v11.x.x
+ - Angular 14: v14.x.x
 
  - ~~Angular <= 4: v3.x.x~~
  - ~~Angular 5: v5.x.x~~

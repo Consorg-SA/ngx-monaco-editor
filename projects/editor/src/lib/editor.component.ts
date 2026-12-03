@@ -8,8 +8,6 @@ import { NgxEditorModel } from './types';
 
 import type * as Monaco from 'monaco-editor';
 
-declare var monaco: typeof Monaco;
-
 @Component({
   selector: 'ngx-monaco-editor',
   templateUrl: './base-editor.component.html',
@@ -97,16 +95,16 @@ export class EditorComponent extends BaseEditor<Monaco.editor.IStandaloneCodeEdi
     const hasModel = !!options.model;
 
     if (hasModel) {
-      const model = monaco.editor.getModel(options.model.uri || '');
+      const model = this.monaco.editor.getModel(options.model.uri || '');
       if (model) {
         options.model = model;
         options.model.setValue(this._value);
       } else {
-        options.model = monaco.editor.createModel(options.model.value, options.model.language, options.model.uri);
+        options.model = this.monaco.editor.createModel(options.model.value, options.model.language, options.model.uri);
       }
     }
 
-    this._editor = monaco.editor.create(this._editorContainer.nativeElement, options);
+    this._editor = this.monaco.editor.create(this._editorContainer.nativeElement, options);
 
     if (!hasModel) {
       this._editor.setValue(this._value);

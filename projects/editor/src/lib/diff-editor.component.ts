@@ -7,8 +7,6 @@ import { DiffEditorModel } from './types';
 
 import type * as Monaco from 'monaco-editor';
 
-declare var monaco: typeof Monaco;
-
 @Component({
   selector: 'ngx-monaco-diff-editor',
   templateUrl: './base-editor.component.html',
@@ -64,12 +62,12 @@ export class DiffEditorComponent extends BaseEditor<Monaco.editor.IStandaloneDif
     this._originalModel.language = this._originalModel.language || options.language;
     this._modifiedModel.language = this._modifiedModel.language || options.language;
 
-    const originalModel = monaco.editor.createModel(this._originalModel.code, this._originalModel.language);
-    const modifiedModel = monaco.editor.createModel(this._modifiedModel.code, this._modifiedModel.language);
+    const originalModel = this.monaco.editor.createModel(this._originalModel.code, this._originalModel.language);
+    const modifiedModel = this.monaco.editor.createModel(this._modifiedModel.code, this._modifiedModel.language);
 
     this._editorContainer.nativeElement.innerHTML = '';
     const theme = options.theme;
-    this._editor = monaco.editor.createDiffEditor(this._editorContainer.nativeElement, options);
+    this._editor = this.monaco.editor.createDiffEditor(this._editorContainer.nativeElement, options);
     options.theme = theme;
     this._editor.setModel({
       original: originalModel,

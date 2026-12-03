@@ -50,7 +50,7 @@
     "@angular/platform-browser-dynamic": "^14.3.0",
     "@angular/router": "^14.3.0",
     "@consorg/ngx-monaco-editor": "file:dist/editor",
-    "monaco-editor": "^0.52.2",
+    "monaco-editor": "^0.58.0",
     "rxjs": "~7.5.2",
     "tslib": "^2.3.0",
     "zone.js": "~0.11.8"
