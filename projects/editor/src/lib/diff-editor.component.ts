@@ -23,7 +23,7 @@ export class DiffEditorComponent extends BaseEditor<Monaco.editor.IStandaloneDif
     this._options = Object.assign({}, this.config.defaultOptions, options);
     if (this._editor) {
       this._editor.dispose();
-      this.initMonaco(options);
+      this.initMonacoEditor(options);
     }
   }
 
@@ -36,7 +36,7 @@ export class DiffEditorComponent extends BaseEditor<Monaco.editor.IStandaloneDif
     this._originalModel = model;
     if (this._editor) {
       this._editor.dispose();
-      this.initMonaco(this.options);
+      this.initMonacoEditor(this.options);
     }
   }
 
@@ -45,7 +45,7 @@ export class DiffEditorComponent extends BaseEditor<Monaco.editor.IStandaloneDif
     this._modifiedModel = model;
     if (this._editor) {
       this._editor.dispose();
-      this.initMonaco(this.options);
+      this.initMonacoEditor(this.options);
     }
   }
 
@@ -53,7 +53,7 @@ export class DiffEditorComponent extends BaseEditor<Monaco.editor.IStandaloneDif
     super(editorConfig);
   }
 
-  protected initMonaco(options: any): void {
+  protected initMonacoEditor(options: any): void {
 
     if (!this._originalModel || !this._modifiedModel) {
       throw new Error('originalModel or modifiedModel not found for ngx-monaco-diff-editor');

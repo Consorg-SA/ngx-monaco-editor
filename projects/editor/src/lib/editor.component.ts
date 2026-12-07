@@ -39,7 +39,7 @@ export class EditorComponent extends BaseEditor<Monaco.editor.IStandaloneCodeEdi
     this._options = Object.assign({}, this.config.defaultOptions, options);
     if (this._editor) {
       this._editor.dispose();
-      this.initMonaco(options);
+      this.initMonacoEditor(options);
     }
   }
 
@@ -52,7 +52,7 @@ export class EditorComponent extends BaseEditor<Monaco.editor.IStandaloneCodeEdi
     this.options.model = model;
     if (this._editor) {
       this._editor.dispose();
-      this.initMonaco(this.options);
+      this.initMonacoEditor(this.options);
     }
   }
 
@@ -90,7 +90,7 @@ export class EditorComponent extends BaseEditor<Monaco.editor.IStandaloneCodeEdi
     this._pristine = true;
   }
 
-  protected initMonaco(options: any): void {
+  protected initMonacoEditor(options: any): void {
 
     const hasModel = !!options.model;
 

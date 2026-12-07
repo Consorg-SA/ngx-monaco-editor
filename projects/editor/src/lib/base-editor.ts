@@ -10,6 +10,9 @@ const monacoDefaultI18nLang = 'en';
 @Directive()
 export abstract class BaseEditor<T extends Monaco.editor.IEditor> implements AfterViewInit, OnDestroy {
 
+  protected static loadPromise: Promise<void> | undefined;
+  private static _monaco: typeof Monaco;
+
   @ViewChild('editorContainer', { static: true }) _editorContainer: ElementRef;
 
   /** overrides module i18nLang */
@@ -21,23 +24,24 @@ export abstract class BaseEditor<T extends Monaco.editor.IEditor> implements Aft
   protected _editor: T;
   protected _options: any;
   protected _windowResizeSubscription: Subscription;
-  protected loadPromise: Promise<void> | undefined;
   protected destroyed = false;
   protected monaco: typeof Monaco;
 
   constructor(protected config: NgxMonacoEditorConfig) {}
 
   ngAfterViewInit(): void {
-    if (!this.loadPromise) {
-      this.loadPromise = this.loadMonaco().catch(error => {
-        this.loadPromise = undefined;
+    if (!BaseEditor.loadPromise) {
+      BaseEditor.loadPromise = this.loadMonaco().catch(error => {
+        BaseEditor.loadPromise = undefined;
         throw error;
       });
     }
 
-    this.loadPromise.then(() => {
-      if (!this.destroyed)
-        this.initMonaco(this._options);
+    BaseEditor.loadPromise.then(() => {
+      if (this.destroyed)
+        return;
+      this.monaco = BaseEditor._monaco;
+      this.initMonacoEditor(this._options);
     });
   }
 
@@ -46,9 +50,9 @@ export abstract class BaseEditor<T extends Monaco.editor.IEditor> implements Aft
     if (i18nLang && i18nLang !== monacoDefaultI18nLang)
       await this.loadLocale(i18nLang);
 
-    const monaco = await import('monaco-editor');
+    const monaco = await import('monaco-editor') as typeof Monaco;
     this.config.onMonacoLoad?.(monaco);
-    this.monaco = monaco;
+    BaseEditor._monaco = monaco;
   }
 
   /**
@@ -83,7 +87,7 @@ export abstract class BaseEditor<T extends Monaco.editor.IEditor> implements Aft
     });
   }
 
-  protected abstract initMonaco(options: any): void;
+  protected abstract initMonacoEditor(options: any): void;
 
   ngOnDestroy() {
     this.destroyed = true;
